@@ -143,9 +143,22 @@ export default function Experience() {
               <div className="mt-6 space-y-3">
                 {certifications.map((cert, idx) => (
                   <div key={idx} className="theme-card rounded-2xl p-5 shadow-sm">
-                    <h3 className="font-bold" style={{ color: 'var(--text)' }}>
-                      {cert.title}
-                    </h3>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="font-bold" style={{ color: 'var(--text)' }}>
+                        {cert.title}
+                      </h3>
+                      {cert.badge && (
+                        <span
+                          className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+                          style={{
+                            backgroundColor: 'var(--accent-soft)',
+                            color: 'var(--accent)',
+                          }}
+                        >
+                          {cert.badge}
+                        </span>
+                      )}
+                    </div>
                     <p className="mt-0.5 text-xs font-semibold" style={{ color: 'var(--accent)' }}>
                       {cert.issuer}
                     </p>
@@ -162,4 +175,3 @@ export default function Experience() {
     </section>
   );
 }
-

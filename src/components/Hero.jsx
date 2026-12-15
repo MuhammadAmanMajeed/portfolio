@@ -10,7 +10,7 @@ export default function Hero() {
   useEffect(() => {
     const interval = setInterval(() => {
       setPhraseIndex((prev) => (prev + 1) % profile.rotatingTaglines.length);
-    }, 3000);
+    }, 3200);
     return () => clearInterval(interval);
   }, [profile.rotatingTaglines.length]);
 
@@ -48,14 +48,14 @@ export default function Hero() {
           </h1>
 
           <p
-            className="mt-4 min-h-[2rem] text-xl font-bold sm:text-2xl"
+            className="mt-4 min-h-[3.5rem] text-xl font-bold sm:min-h-[2rem] sm:text-2xl"
             style={{ color: 'var(--accent)' }}
           >
             {profile.rotatingTaglines[phraseIndex]}
           </p>
 
           <p
-            className="mt-4 text-base leading-relaxed sm:text-lg"
+            className="mt-3 text-base leading-relaxed sm:text-lg"
             style={{ color: 'var(--text-muted)' }}
           >
             {profile.bio}
@@ -163,11 +163,10 @@ export default function Hero() {
               className="h-2 w-2 rounded-full"
               style={{ backgroundColor: 'var(--badge-live)' }}
             />
-            <span>Open to AI / ML Roles</span>
+            <span>Entry-Level AI &amp; ML Engineer</span>
           </div>
         </div>
       </div>
     </section>
   );
 }
-

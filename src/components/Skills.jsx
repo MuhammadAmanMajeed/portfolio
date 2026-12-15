@@ -1,15 +1,14 @@
-import { Bot, BrainCircuit, Database, Workflow } from 'lucide-react';
+import { Rocket, Sparkles, Wrench } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 const ICON_MAP = {
-  Workflow,
-  Bot,
-  BrainCircuit,
-  Database,
+  Rocket,
+  Wrench,
+  Sparkles,
 };
 
 export default function Skills() {
-  const { skillGroups } = PORTFOLIO_DATA;
+  const { skillTiers } = PORTFOLIO_DATA;
 
   return (
     <section
@@ -26,15 +25,15 @@ export default function Skills() {
             Tech Stack
           </h2>
           <p className="mt-2 text-base" style={{ color: 'var(--text-muted)' }}>
-            Technologies I use to build AI workflows, RAG pipelines, and ML systems
+            Focused, project-backed tools organized by real hands-on depth
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {skillGroups.map((group) => {
-            const IconComponent = ICON_MAP[group.icon] || Workflow;
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {skillTiers.map((group) => {
+            const IconComponent = ICON_MAP[group.icon] || Wrench;
             return (
-              <div key={group.title} className="theme-card rounded-2xl p-6 shadow-sm">
+              <div key={group.tier} className="theme-card rounded-2xl p-6 shadow-sm">
                 <div className="flex items-center gap-3">
                   <div
                     className="flex h-10 w-10 items-center justify-center rounded-xl"
@@ -45,12 +44,17 @@ export default function Skills() {
                   >
                     <IconComponent className="h-5 w-5" />
                   </div>
-                  <h3 className="text-lg font-bold" style={{ color: 'var(--text)' }}>
-                    {group.title}
-                  </h3>
+                  <div>
+                    <h3 className="text-lg font-bold" style={{ color: 'var(--text)' }}>
+                      {group.tier}
+                    </h3>
+                    <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                      {group.subtitle}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-5 flex flex-wrap gap-2">
                   {group.skills.map((skill) => (
                     <span
                       key={skill}
@@ -68,4 +72,3 @@ export default function Skills() {
     </section>
   );
 }
-

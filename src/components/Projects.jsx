@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Code2, ExternalLink, FolderGit2 } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Code2, ExternalLink, FolderGit2, GitBranch } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import Modal from './Modal';
 
@@ -22,7 +22,7 @@ export default function Projects() {
               Featured Projects
             </h2>
             <p className="mt-2 text-base" style={{ color: 'var(--text-muted)' }}>
-              A selection of my AI automation, RAG, and machine learning work
+              Measurable results, architecture pipelines, and trade-offs behind each build
             </p>
           </div>
 
@@ -67,10 +67,12 @@ export default function Projects() {
                         color: 'var(--accent)',
                       }}
                     >
-                      <span
-                        className="h-1.5 w-1.5 rounded-full"
-                        style={{ backgroundColor: 'var(--badge-live)' }}
-                      />
+                      {project.demoUrl && (
+                        <span
+                          className="h-1.5 w-1.5 rounded-full"
+                          style={{ backgroundColor: 'var(--badge-live)' }}
+                        />
+                      )}
                       {project.status}
                     </span>
                     <span className="font-mono text-xs" style={{ color: 'var(--text-muted)' }}>
@@ -94,6 +96,28 @@ export default function Projects() {
                   <p className="mt-2.5 text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
                     {project.summary}
                   </p>
+
+                  {project.metrics && (
+                    <div className="mt-4 grid grid-cols-2 gap-2">
+                      {project.metrics.map((metric) => (
+                        <div
+                          key={metric.label}
+                          className="rounded-lg border px-2.5 py-2"
+                          style={{
+                            backgroundColor: 'var(--bg-subtle)',
+                            borderColor: 'var(--border)',
+                          }}
+                        >
+                          <p className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
+                            {metric.label}
+                          </p>
+                          <p className="font-mono text-xs font-bold" style={{ color: 'var(--text)' }}>
+                            {metric.value}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
 
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {visibleTech.map((tech) => (
@@ -143,7 +167,7 @@ export default function Projects() {
                         style={{ color: 'var(--text)' }}
                       >
                         <ExternalLink className="h-4 w-4" style={{ color: 'var(--accent)' }} />
-                        <span>Demo</span>
+                        <span>Live Demo</span>
                       </a>
                     )}
                   </div>
@@ -154,7 +178,7 @@ export default function Projects() {
                     className="inline-flex items-center gap-1 text-xs font-semibold transition-opacity hover:opacity-80"
                     style={{ color: 'var(--accent)' }}
                   >
-                    <span>Details</span>
+                    <span>Architecture &amp; Proof</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
@@ -176,8 +200,61 @@ export default function Projects() {
               {activeProject.summary}
             </p>
 
+            {activeProject.metrics && (
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                {activeProject.metrics.map((metric) => (
+                  <div
+                    key={metric.label}
+                    className="rounded-xl border p-3"
+                    style={{
+                      backgroundColor: 'var(--bg-subtle)',
+                      borderColor: 'var(--border)',
+                    }}
+                  >
+                    <p className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
+                      {metric.label}
+                    </p>
+                    <p className="mt-0.5 font-mono text-xs font-bold sm:text-sm" style={{ color: 'var(--accent)' }}>
+                      {metric.value}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {activeProject.architecture && (
+              <div>
+                <h4
+                  className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider"
+                  style={{ color: 'var(--text)' }}
+                >
+                  <GitBranch className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
+                  <span>System Architecture</span>
+                </h4>
+                <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                  {activeProject.architecture.map((step, idx) => (
+                    <div key={step} className="flex items-center gap-2">
+                      <span
+                        className="rounded-lg border px-2.5 py-1.5 font-mono text-xs font-medium"
+                        style={{
+                          backgroundColor: 'var(--bg-subtle)',
+                          borderColor: 'var(--border)',
+                          color: 'var(--text)',
+                        }}
+                      >
+                        {step}
+                      </span>
+                      {idx < activeProject.architecture.length - 1 && (
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div>
-              <h4 className="text-sm font-bold uppercase tracking-wider" style={{ color: 'var(--text)' }}>
+              <h4 className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text)' }}>
                 Key Engineering Highlights
               </h4>
               <ul className="mt-2.5 space-y-2 text-sm" style={{ color: 'var(--text-muted)' }}>
@@ -193,8 +270,26 @@ export default function Projects() {
               </ul>
             </div>
 
+            {activeProject.tradeoffs && (
+              <div
+                className="rounded-xl border p-4 text-sm"
+                style={{
+                  backgroundColor: 'var(--accent-soft)',
+                  borderColor: 'var(--border)',
+                  color: 'var(--text)',
+                }}
+              >
+                <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
+                  Trade-Offs &amp; Design Notes
+                </p>
+                <p className="mt-1 leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                  {activeProject.tradeoffs}
+                </p>
+              </div>
+            )}
+
             <div>
-              <h4 className="text-sm font-bold uppercase tracking-wider" style={{ color: 'var(--text)' }}>
+              <h4 className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text)' }}>
                 Technologies Used
               </h4>
               <div className="mt-2.5 flex flex-wrap gap-2">
@@ -239,4 +334,3 @@ export default function Projects() {
     </section>
   );
 }
-
